@@ -197,8 +197,8 @@ export const Navbar: React.FC<Props> = ({
 
   return (
     <header className="relative sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors w-full">
-      <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6">
-        <div className="flex items-center justify-between h-14 sm:h-16 gap-2">
+      <div className="max-w-[1440px] mx-auto px-3 sm:px-4 lg:px-6">
+        <div className="flex items-center justify-between flex-wrap gap-2 py-2 lg:py-2">
           {/* Logo & Brand */}
           <div 
             onClick={() => handleSelectNav('home')}
@@ -216,14 +216,14 @@ export const Navbar: React.FC<Props> = ({
                   DEFENSE
                 </span>
               </div>
-              <p className="text-[9px] text-slate-500 dark:text-slate-400 font-medium hidden 2xl:block leading-none mt-0.5">
+              <p className="text-[9px] text-slate-500 dark:text-slate-400 font-medium hidden lg:block leading-none mt-0.5">
                 National Cyber Defense & Anti-Fraud Center
               </p>
             </div>
           </div>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden 2xl:flex items-center gap-0.5" aria-label="Main Navigation">
+          <nav className="hidden lg:flex lg:order-3 lg:basis-full flex-wrap items-center justify-center gap-1" aria-label="Main Navigation">
             {navItems.map((item) => {
               const isActive = activePage === item.id;
               return (
@@ -274,7 +274,7 @@ export const Navbar: React.FC<Props> = ({
             {/* Mobile Hamburger Menu Toggle */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="2xl:hidden p-1.5 sm:p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors shrink-0 cursor-pointer"
+              className="lg:hidden p-1.5 sm:p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors shrink-0 cursor-pointer"
               aria-label="Toggle navigation menu"
               aria-expanded={mobileMenuOpen}
             >
@@ -286,7 +286,7 @@ export const Navbar: React.FC<Props> = ({
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="2xl:hidden absolute right-3 sm:right-5 top-full mt-2 w-[calc(100%-1.5rem)] sm:w-[26rem] max-h-[calc(100vh-5.5rem)] overflow-y-auto rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3 shadow-2xl shadow-slate-900/20">
+        <div className="lg:hidden absolute right-3 sm:right-5 top-full mt-2 w-[calc(100%-1.5rem)] sm:w-[26rem] max-h-[calc(100vh-5.5rem)] overflow-y-auto rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3 shadow-2xl shadow-slate-900/20">
           {/* Navigation Links */}
           <div className="space-y-1.5">
             {navItems.map((item) => {

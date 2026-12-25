@@ -57,7 +57,7 @@ export const EmergencySOSModal: React.FC<Props> = ({ isOpen, onClose, onNavigate
             </div>
             <div className="text-3xl font-black text-white tracking-wider mt-1">1930</div>
             <p className="text-xs text-red-200 mt-1">
-              (India National Cyber Crime Helpline) — Freezes bank money if reported in Golden Hour!
+              (India National Cyber Crime Helpline) — Calling quickly may help the bank or authorities attempt to freeze funds, but recovery is not guaranteed. Call even if several hours or days have passed.
             </p>
           </div>
           <a

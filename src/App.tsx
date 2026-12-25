@@ -3,18 +3,19 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { AccessibilityToolbar } from './components/AccessibilityToolbar';
 import { EmergencySOSModal } from './components/EmergencySOSModal';
-import { HomePage } from './pages/HomePage';
-import { ScamAwarenessPage } from './pages/ScamAwarenessPage';
-import { QuizGamePage } from './pages/QuizGamePage';
-import { WhatToDoIfScammedPage } from './pages/WhatToDoIfScammedPage';
-import { SecurityToolsPage } from './pages/SecurityToolsPage';
-import { SeniorCitizenModePage } from './pages/SeniorCitizenModePage';
-import { StudentModePage } from './pages/StudentModePage';
-import { HelplineDirectoryPage } from './pages/HelplineDirectoryPage';
-import { NearbyStationsPage } from './pages/NearbyStationsPage';
 import { ActivePage, LanguageCode, AccessibilitySettings } from './types';
 import { TRANSLATIONS } from './data/translations';
 import { PhoneCall } from 'lucide-react';
+
+const HomePage = React.lazy(() => import('./pages/HomePage').then(module => ({ default: module.HomePage })));
+const ScamAwarenessPage = React.lazy(() => import('./pages/ScamAwarenessPage').then(module => ({ default: module.ScamAwarenessPage })));
+const QuizGamePage = React.lazy(() => import('./pages/QuizGamePage').then(module => ({ default: module.QuizGamePage })));
+const WhatToDoIfScammedPage = React.lazy(() => import('./pages/WhatToDoIfScammedPage').then(module => ({ default: module.WhatToDoIfScammedPage })));
+const SecurityToolsPage = React.lazy(() => import('./pages/SecurityToolsPage').then(module => ({ default: module.SecurityToolsPage })));
+const SeniorCitizenPage = React.lazy(() => import('./pages/SeniorCitizenModePage').then(module => ({ default: module.SeniorCitizenModePage })));
+const StudentModePage = React.lazy(() => import('./pages/StudentModePage').then(module => ({ default: module.StudentModePage })));
+const HelplineDirectoryPage = React.lazy(() => import('./pages/HelplineDirectoryPage').then(module => ({ default: module.HelplineDirectoryPage })));
+const NearbyStationsPage = React.lazy(() => import('./pages/NearbyStationsPage').then(module => ({ default: module.NearbyStationsPage })));
 
 export default function App() {
   const [activePage, setActivePage] = React.useState<ActivePage>('home');
@@ -109,6 +110,7 @@ export default function App() {
 
       {/* Main Content Area */}
       <main className="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-10 overflow-x-hidden">
+        <React.Suspense fallback={<div className="py-12 text-center text-sm text-slate-500">Loading page…</div>}>
         {activePage === 'home' && (
           <HomePage 
             onNavigate={handleNavigate} 
@@ -126,11 +128,12 @@ export default function App() {
         {activePage === 'emergency' && <WhatToDoIfScammedPage language={language} />}
         {activePage === 'tools' && <SecurityToolsPage language={language} />}
         {activePage === 'senior' && (
-          <SeniorCitizenModePage onOpenSOS={() => setIsSosOpen(true)} language={language} />
+          <SeniorCitizenPage onOpenSOS={() => setIsSosOpen(true)} language={language} />
         )}
         {activePage === 'student' && <StudentModePage language={language} />}
         {activePage === 'helplines' && <HelplineDirectoryPage language={language} />}
         {activePage === 'stations' && <NearbyStationsPage language={language} />}
+        </React.Suspense>
       </main>
 
       {/* Global Footer */}

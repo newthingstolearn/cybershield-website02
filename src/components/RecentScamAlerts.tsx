@@ -196,18 +196,18 @@ export const RecentScamAlerts: React.FC<Props> = ({ language = 'en' }) => {
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F2EEFC] dark:bg-[#1a1230] text-[#5E17EB] dark:text-[#8D65EC] text-xs font-bold border border-[#8D65EC]/30">
               <Sparkles className="w-3.5 h-3.5 text-[#5E17EB] dark:text-[#8D65EC]" />
-              <span>{isKn ? 'ಸಂರಕ್ಷಿತ ಉಲ್ಲೇಖ ಸೂಚನೆಗಳು' : 'Curated reference notices'}</span>
+              <span>{isKn ? 'ಉದಾಹರಣೆ ಎಚ್ಚರಿಕೆಗಳು — ವಾಸ್ತವಿಕವಲ್ಲ' : 'Example alerts — not live notices'}</span>
             </span>
           </div>
 
           <h2 className="text-2xl sm:text-3xl font-black text-[#1D1B28] dark:text-white tracking-tight">
-            {isKn ? 'ಇತ್ತೀಚಿನ ಸೈಬರ್ ವಂಚನೆ ಎಚ್ಚರಿಕೆಗಳು & ಸುದ್ದಿ' : 'Recent Scam Alerts & Regulatory Advisories'}
+            {isKn ? 'ಸೈಬರ್ ವಂಚನೆ ಉದಾಹರಣೆಗಳು' : 'Example Scam Alerts'}
           </h2>
 
           <p className="text-xs sm:text-sm text-[#6E6B7B] dark:text-slate-400 max-w-3xl">
             {isKn
-              ? 'ಸಂಬಂಧಿತ ಅಧಿಕೃತ ಸಂಸ್ಥೆಗಳ ಉಲ್ಲೇಖಗಳೊಂದಿಗೆ ಸಂರಕ್ಷಿಸಿದ ಭದ್ರತಾ ಸೂಚನೆಗಳು. ಇದು ನೇರ ಲೈವ್ ಎಚ್ಚರಿಕೆ ಫೀಡ್ ಅಲ್ಲ.'
-              : 'Curated safety notices with links to relevant official sources. This is not a live alert feed; confirm current details with the linked organization.'}
+              ? 'ಇವು ಉದಾಹರಣೆ ವಂಚನೆ ಸೂಚನೆಗಳು; ಅಧಿಕೃತ ಲೈವ್ ಎಚ್ಚರಿಕೆ ಫೀಡ್ ಅಲ್ಲ. ಪ್ರಸ್ತುತ ಮಾಹಿತಿಗಾಗಿ ಲಿಂಕ್ ಮಾಡಿದ ಸಂಸ್ಥೆಯನ್ನು ಪರಿಶೀಲಿಸಿ.'
+              : 'These are example scam notices, not a live alert feed. Verify current information with the linked organization.'}
           </p>
         </div>
       </div>

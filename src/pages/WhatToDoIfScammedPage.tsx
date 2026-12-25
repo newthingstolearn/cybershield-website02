@@ -52,7 +52,7 @@ export const WhatToDoIfScammedPage: React.FC<Props> = ({ language = 'en' }) => {
     description: '',
   });
 
-  const [dossierId, setDossierId] = React.useState<string>(`CC-2026-${Math.floor(100000 + Math.random() * 900000)}`);
+  const [dossierId, setDossierId] = React.useState<string>('Not an official complaint number');
   const [generatedLetter, setGeneratedLetter] = React.useState<string | null>(null);
   const [copiedLetter, setCopiedLetter] = React.useState(false);
 
@@ -131,64 +131,16 @@ Date Received: _______________________________ Official Seal & Stamp:
   };
 
   const handleLoadScenario = (scenarioKey: 'upi' | 'digitalArrest' | 'aeps' | 'telegramJob') => {
-    let newForm = { ...formData };
-    if (scenarioKey === 'upi') {
-      newForm = {
-        fullName: 'Rajesh Sharma',
-        phone: '+91 98450 12345',
-        email: 'rajesh.sharma@example.com',
-        bankName: 'State Bank of India',
-        last4Account: '7412',
-        dateTime: new Date().toISOString().slice(0, 16),
-        scamType: 'UPI / QR Code Fraud',
-        amountLost: '35,000',
-        transactionRef: '429384910284',
-        scammerDetails: '+91 98765 43210 (UPI: army.merch@icici)',
-        description: 'Posted a study table on OLX. Buyer claimed to be Army Officer and sent a QR code on WhatsApp stating scan to receive money. Upon scanning and entering UPI PIN, Rs 35,000 was debited in 2 unauthorized transactions.',
-      };
-    } else if (scenarioKey === 'digitalArrest') {
-      newForm = {
-        fullName: 'Dr. Anita Deshmukh',
-        phone: '+91 94220 98765',
-        email: 'dr.anita.d@example.com',
-        bankName: 'HDFC Bank',
-        last4Account: '9031',
-        dateTime: new Date().toISOString().slice(0, 16),
-        scamType: 'Digital Arrest / Police Extortion',
-        amountLost: '18,50,000',
-        transactionRef: 'HDFCR52026100501928',
-        scammerDetails: 'Skype: cbi.cybercrime.mumbai / Phone: +91 91122 33445',
-        description: 'Received IVR call claiming illegal narcotics parcel intercepted in Mumbai Customs in my name. Connected to fake police officer on Skype who showed Supreme Court arrest warrant. Under 36-hour digital arrest intimidation, coerced into liquidating fixed deposit of Rs 18,50,000 to an alleged RBI verification vault account.',
-      };
-    } else if (scenarioKey === 'aeps') {
-      newForm = {
-        fullName: 'Basavaraj Patil',
-        phone: '+91 99001 54321',
-        email: 'basavaraj.patil@example.com',
-        bankName: 'Canara Bank',
-        last4Account: '4390',
-        dateTime: new Date().toISOString().slice(0, 16),
-        scamType: 'Aadhaar AePS Biometric Cloning',
-        amountLost: '20,000',
-        transactionRef: 'AEPS20261005938102',
-        scammerDetails: 'Micro-ATM POS Terminal ID: BC-MUMBAI-4920',
-        description: 'Two unauthorized debits of Rs 10,000 each occurred at 2:15 AM via AePS cash withdrawal at a merchant micro-ATM in another state. No OTP or card was used. My thumbprint appears to have been harvested from public land registry deed records. Aadhaar biometrics now locked.',
-      };
-    } else if (scenarioKey === 'telegramJob') {
-      newForm = {
-        fullName: 'Sumantha Gowda',
-        phone: '+91 97310 88990',
-        email: 'sumanth.g@example.com',
-        bankName: 'ICICI Bank',
-        last4Account: '1158',
-        dateTime: new Date().toISOString().slice(0, 16),
-        scamType: 'Fake Part-Time Job / Telegram Task',
-        amountLost: '1,45,000',
-        transactionRef: 'ICICT2026100588291',
-        scammerDetails: 'Telegram: @GlobalMedia_HR / UPI: taskpay.merchant@axis',
-        description: 'Contacted via WhatsApp for remote YouTube video review job. Received initial payout of Rs 300 to gain trust. Subsequently coerced into VIP investment tasks on a fake merchant trading dashboard to unlock pending commissions of Rs 2,50,000, losing Rs 1,45,000 in total.',
-      };
-    }
+    const scamTypes = {
+      upi: 'UPI / QR Code Fraud',
+      digitalArrest: 'Digital Arrest / Police Extortion',
+      aeps: 'Aadhaar AePS Biometric Cloning',
+      telegramJob: 'Fake Part-Time Job / Telegram Task',
+    };
+    const newForm = {
+      ...formData,
+      scamType: scamTypes[scenarioKey],
+    };
     setFormData(newForm);
     generateDossierText(newForm, dossierId);
   };
@@ -199,9 +151,9 @@ Date Received: _______________________________ Official Seal & Stamp:
 
   const handleGenerateLetter = (e: React.FormEvent) => {
     e.preventDefault();
-    const newDossier = `CC-2026-${Math.floor(100000 + Math.random() * 900000)}`;
-    setDossierId(newDossier);
-    generateDossierText(formData, newDossier);
+    const personalReference = 'Personal reference — not an official complaint number';
+    setDossierId(personalReference);
+    generateDossierText(formData, personalReference);
   };
 
   const handleCopyLetter = () => {
@@ -245,7 +197,7 @@ Date Received: _______________________________ Official Seal & Stamp:
         </h1>
 
         <p className="text-sm sm:text-base text-slate-300 max-w-3xl leading-relaxed">
-          <strong>{t.goldenHour}: </strong> When cybercriminals steal money, they transfer it across a network of "mule accounts" before cashing out at ATMs. If you notify your bank and dial <strong>1930</strong> within the first 2 hours, authorities can freeze the beneficiary accounts and recover your money!
+          <strong>{t.goldenHour}: </strong> When cybercriminals steal money, they may transfer it across a network of “mule accounts” before cashing out. Calling <strong>1930</strong> quickly may help authorities attempt to freeze funds, but recovery is not guaranteed. Call even if several hours or days have passed.
         </p>
 
         {/* Immediate Call Helpline Card */}

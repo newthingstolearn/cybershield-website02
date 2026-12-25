@@ -14,7 +14,7 @@ export const Footer: React.FC<Props> = ({ onNavigate, onOpenSOS }) => {
 
   return (
     <footer className="bg-[#141413] text-[#D9D3C4] border-t border-[#E3DACB] text-sm mt-20 transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
           {/* Brand & Mission */}
           <div className="space-y-4">
@@ -107,7 +107,7 @@ export const Footer: React.FC<Props> = ({ onNavigate, onOpenSOS }) => {
           <div>
             <h4 className="text-xs font-bold uppercase tracking-wider text-[#1D1B28] dark:text-white mb-4">Victim SOS</h4>
             <p className="text-xs text-[#6E6B7B] dark:text-slate-400 mb-3 leading-relaxed">
-              If money was debited without your permission within the last 2 hours, do not delay.
+              Calling 1930 quickly may help authorities attempt to freeze funds, but recovery is not guaranteed. Call even if hours or days have passed.
             </p>
             <button
               onClick={onOpenSOS}

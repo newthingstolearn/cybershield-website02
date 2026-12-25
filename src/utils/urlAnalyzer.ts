@@ -182,8 +182,10 @@ export function analyzeUrl(rawInput: string): UrlAnalysisResult {
   // Clamp score 0 - 100
   riskScore = Math.min(100, Math.max(0, riskScore));
 
-  let riskLevel: UrlAnalysisResult['riskLevel'] = 'Safe';
-  let verdict = 'This URL displays standard safe web attributes.';
+  let riskLevel: UrlAnalysisResult['riskLevel'] = officialDomain ? 'Safe' : 'Low Risk';
+  let verdict = officialDomain
+    ? 'Recognized official domain.'
+    : 'No obvious warning signs in this automated check. Verify the sender and domain yourself.';
 
   if (riskScore >= 70) {
     riskLevel = 'Dangerous';
