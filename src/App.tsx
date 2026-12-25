@@ -1,9 +1,8 @@
 import React from 'react';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
-import { AccessibilityToolbar } from './components/AccessibilityToolbar';
 import { EmergencySOSModal } from './components/EmergencySOSModal';
-import { ActivePage, LanguageCode, AccessibilitySettings } from './types';
+import { ActivePage, LanguageCode } from './types';
 import { TRANSLATIONS } from './data/translations';
 import { PhoneCall } from 'lucide-react';
 
@@ -29,23 +28,6 @@ export default function App() {
 
   const [isSosOpen, setIsSosOpen] = React.useState<boolean>(false);
 
-  const [accessibilitySettings, setAccessibilitySettings] = React.useState<AccessibilitySettings>(() => {
-    try {
-      const saved = localStorage.getItem('cybershield_a11y');
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        return {
-          dyslexicFont: parsed?.dyslexicFont === true,
-          soundEnabled: parsed?.soundEnabled !== false,
-        };
-      }
-    } catch {}
-    return {
-      dyslexicFont: false,
-      soundEnabled: true,
-    };
-  });
-
   // Keep the interface in its light theme and discard any saved theme preference.
   React.useEffect(() => {
     document.documentElement.classList.remove('dark');
@@ -57,18 +39,11 @@ export default function App() {
     document.documentElement.lang = language;
   }, [language]);
 
-  // Apply accessibility classes & persist
+  // Remove preferences from the former accessibility toolbar if present from an older session.
   React.useEffect(() => {
-    if (accessibilitySettings.dyslexicFont) {
-      document.documentElement.classList.add('font-dyslexic');
-    } else {
-      document.documentElement.classList.remove('font-dyslexic');
-    }
-
-    try {
-      localStorage.setItem('cybershield_a11y', JSON.stringify(accessibilitySettings));
-    } catch {}
-  }, [accessibilitySettings.dyslexicFont]);
+    document.documentElement.classList.remove('font-dyslexic');
+    try { localStorage.removeItem('cybershield_a11y'); } catch {}
+  }, []);
 
   const handleLanguageChange = (newLang: LanguageCode) => {
     setLanguage(newLang);
@@ -83,22 +58,11 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleUpdateAccessibility = (newSettings: Partial<AccessibilitySettings>) => {
-    setAccessibilitySettings(prev => ({ ...prev, ...newSettings }));
-  };
-
   return (
     <div
       className="min-h-screen flex flex-col bg-[var(--color-bg-white)] dark:bg-[#0D0B14] text-[var(--color-heading-navy)] dark:text-slate-100 transition-colors overflow-x-hidden w-full max-w-full text-base"
       style={{ backgroundColor: 'var(--color-bg-white)' }}
     >
-      {/* Top Accessibility Bar */}
-      <AccessibilityToolbar
-        settings={accessibilitySettings}
-        onUpdateSettings={handleUpdateAccessibility}
-        language={language}
-      />
-
       {/* Main Responsive Navbar */}
       <Navbar
         activePage={activePage}
