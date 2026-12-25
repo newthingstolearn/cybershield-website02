@@ -39,17 +39,17 @@ export const WhatToDoIfScammedPage: React.FC<Props> = ({ language = 'en' }) => {
 
   // Complaint Generator Form State
   const [formData, setFormData] = React.useState({
-    fullName: 'Rajesh Kumar',
-    phone: '+91 98450 12345',
-    email: 'rajesh.k@example.com',
-    bankName: 'State Bank of India',
-    last4Account: '4821',
-    dateTime: new Date().toISOString().slice(0, 16),
-    scamType: 'UPI / QR Code Fraud',
-    amountLost: '45,000',
-    transactionRef: '429384729102',
-    scammerDetails: '+91 98765 43210 (UPI: army.merch@icici)',
-    description: 'Received unsolicited call from classifieds buyer claiming to transfer money. Sent QR code to scan on Google Pay. Upon entering secret UPI PIN, Rs 45,000 was debited in 2 transactions.',
+    fullName: '',
+    phone: '',
+    email: '',
+    bankName: '',
+    last4Account: '',
+    dateTime: '',
+    scamType: '',
+    amountLost: '',
+    transactionRef: '',
+    scammerDetails: '',
+    description: '',
   });
 
   const [dossierId, setDossierId] = React.useState<string>(`CC-2026-${Math.floor(100000 + Math.random() * 900000)}`);
@@ -453,7 +453,7 @@ Date Received: _______________________________ Official Seal & Stamp:
               required
               value={formData.fullName}
               onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-              placeholder="e.g. Rajesh Kumar"
+              placeholder="Enter your full name"
               className="w-full p-2.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-[#1D1B28] dark:text-white focus:outline-none focus:border-[#5E17EB] focus:ring-2 focus:ring-[#5E17EB]/20 transition-all"
             />
           </div>
@@ -518,10 +518,12 @@ Date Received: _______________________________ Official Seal & Stamp:
               {language === 'kn' ? 'ವಂಚನೆ ಪ್ರಕಾರ *' : 'Scam Type *'}
             </label>
             <select
+              required
               value={formData.scamType}
               onChange={(e) => setFormData({ ...formData, scamType: e.target.value })}
               className="w-full p-2.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-[#1D1B28] dark:text-white focus:outline-none focus:border-[#5E17EB] focus:ring-2 focus:ring-[#5E17EB]/20 transition-all"
             >
+              <option value="" disabled>Select a scam type</option>
               <option value="Digital Arrest / Police Extortion">Digital Arrest / Police Video Extortion</option>
               <option value="UPI / QR Code Fraud">UPI / QR Code Payment Fraud</option>
               <option value="AI Voice Cloning Kidnapping Ransom">AI Voice Cloning / Deepfake Emergency</option>

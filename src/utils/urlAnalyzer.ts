@@ -10,8 +10,15 @@ const TRUSTED_DOMAINS = new Set([
   'google.com', 'microsoft.com', 'apple.com', 'amazon.com', 'paypal.com',
   'netflix.com', 'facebook.com', 'instagram.com', 'whatsapp.com', 'twitter.com',
   'x.com', 'linkedin.com', 'github.com', 'sbi.co.in', 'hdfcbank.com', 'icicibank.com',
-  'gov.in', 'gov', 'edu', 'cybercrime.gov.in', 'rbi.org.in'
+  'axisbank.com', 'paytm.com', 'phonepe.com', 'cybercrime.gov.in', 'rbi.org.in'
 ]);
+
+const isOfficialDomain = (hostname: string) => {
+  for (const domain of TRUSTED_DOMAINS) {
+    if (hostname === domain || hostname.endsWith(`.${domain}`)) return true;
+  }
+  return false;
+};
 
 const PHISHING_KEYWORDS = [
   'login', 'signin', 'verify', 'update', 'kyc', 'pan-card', 'aadhaar',
@@ -112,16 +119,17 @@ export function analyzeUrl(rawInput: string): UrlAnalysisResult {
 
   // 6. Subdomain Brand Impersonation (e.g. sbi.co.in.scam-domain.com)
   const mainDomain = domainParts.slice(-2).join('.');
+  const officialDomain = isOfficialDomain(hostname);
   let matchedBrand: string | null = null;
-  for (const brand of BRAND_NAMES) {
-    if (hostname.includes(brand)) {
+  if (!officialDomain) {
+    for (const brand of BRAND_NAMES) {
+      const brandPattern = new RegExp(`(^|[^a-z])${brand.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^a-z]|$)`, 'i');
+      if (brandPattern.test(hostname) || hostname.includes(`${brand}-`) || hostname.includes(`-${brand}`)) {
       matchedBrand = brand;
-      // Check if the brand is NOT the main domain
-      if (!mainDomain.includes(brand)) {
         riskScore += 50;
         flags.push({
           title: `Brand Impersonation Trick: "${brand.toUpperCase()}"`,
-          description: `The URL mentions "${brand}" in a subdomain or prefix, but the actual owning domain is "${mainDomain}". You will NOT be connecting to the real ${brand}!`,
+          description: `The URL mentions "${brand}", but it is not hosted on an exact official ${brand} domain or one of its subdomains. The actual host is "${hostname}".`,
           severity: 'danger',
         });
         break;
@@ -131,7 +139,7 @@ export function analyzeUrl(rawInput: string): UrlAnalysisResult {
 
   // 7. Phishing keywords in path or query
   const foundKeywords = PHISHING_KEYWORDS.filter(kw => fullUrl.includes(kw));
-  if (foundKeywords.length > 0 && !TRUSTED_DOMAINS.has(mainDomain)) {
+  if (foundKeywords.length > 0 && !officialDomain) {
     riskScore += 20 * Math.min(foundKeywords.length, 3);
     flags.push({
       title: `Sensitive Phishing Keywords Detected`,
@@ -162,7 +170,7 @@ export function analyzeUrl(rawInput: string): UrlAnalysisResult {
   }
 
   // 10. Trusted Domain Exemption
-  if (TRUSTED_DOMAINS.has(mainDomain) || TRUSTED_DOMAINS.has(hostname)) {
+  if (officialDomain) {
     riskScore = Math.min(riskScore, 10);
     flags.push({
       title: 'Recognized Known Official Domain',

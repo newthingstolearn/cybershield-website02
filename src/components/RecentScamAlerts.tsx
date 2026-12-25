@@ -3,7 +3,6 @@ import {
   ShieldAlert, 
   Search, 
   ExternalLink, 
-  RefreshCw, 
   Globe2, 
   AlertTriangle, 
   CheckCircle2, 
@@ -160,34 +159,10 @@ export const RecentScamAlerts: React.FC<Props> = ({ language = 'en' }) => {
 
   const [alerts, setAlerts] = React.useState<ScamAlertItem[]>(initialAlerts);
   const [selectedCategory, setSelectedCategory] = React.useState<string>('all');
-  const [isLoading, setIsLoading] = React.useState<boolean>(false);
-  const [isSearchGrounded, setIsSearchGrounded] = React.useState<boolean>(true);
-  const [lastRefreshed, setLastRefreshed] = React.useState<string>('Live Intelligence');
-
-  // Fetch grounded alerts from backend proxy on mount or language change
-  const fetchAlerts = React.useCallback(async () => {
-    setIsLoading(true);
-    try {
-      const response = await fetch(`/api/recent-alerts?lang=${encodeURIComponent(language)}`);
-      if (response.ok) {
-        const data = await response.json();
-        if (data && Array.isArray(data.alerts) && data.alerts.length > 0) {
-          setAlerts(data.alerts);
-          setIsSearchGrounded(Boolean(data.searchGrounded));
-          setLastRefreshed(new Date().toLocaleTimeString());
-          return;
-        }
-      }
-    } catch {
-      // Fallback gracefully to high-fidelity curated data
-    } finally {
-      setIsLoading(false);
-    }
-  }, [language]);
 
   React.useEffect(() => {
-    fetchAlerts();
-  }, [fetchAlerts]);
+    setAlerts(isKn ? DEFAULT_ALERTS_KN : DEFAULT_ALERTS);
+  }, [isKn]);
 
   const categories = [
     { id: 'all', label: isKn ? 'ಎಲ್ಲಾ ಎಚ್ಚರಿಕೆಗಳು' : 'All Alerts' },
@@ -220,15 +195,8 @@ export const RecentScamAlerts: React.FC<Props> = ({ language = 'en' }) => {
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F2EEFC] dark:bg-[#1a1230] text-[#5E17EB] dark:text-[#8D65EC] text-xs font-bold border border-[#8D65EC]/30">
-              <Sparkles className="w-3.5 h-3.5 text-[#5E17EB] dark:text-[#8D65EC] animate-pulse" />
-              <span>
-                {isSearchGrounded 
-                  ? (isKn ? 'ಗೂಗಲ್ ಸರ್ಚ್ ಗ್ರೌಂಡಿಂಗ್ ಆಧಾರಿತ ನೈಜ ಮಾಹಿತಿ' : 'Google Search Grounding Verified')
-                  : (isKn ? 'ಅಧಿಕೃತ ತನಿಖಾ ಸಂಸ್ಥೆಗಳ ಪರಿಶೀಲಿಸಿದ ಎಚ್ಚರಿಕೆಗಳು' : 'Official Regulatory Intelligence Verified')}
-              </span>
-            </span>
-            <span className="text-xs text-[#6E6B7B] dark:text-slate-400 font-medium hidden sm:inline">
-              • {isKn ? 'ನವೀಕರಣ:' : 'Updated:'} {lastRefreshed}
+              <Sparkles className="w-3.5 h-3.5 text-[#5E17EB] dark:text-[#8D65EC]" />
+              <span>{isKn ? 'ಸಂರಕ್ಷಿತ ಉಲ್ಲೇಖ ಸೂಚನೆಗಳು' : 'Curated reference notices'}</span>
             </span>
           </div>
 
@@ -238,22 +206,9 @@ export const RecentScamAlerts: React.FC<Props> = ({ language = 'en' }) => {
 
           <p className="text-xs sm:text-sm text-[#6E6B7B] dark:text-slate-400 max-w-3xl">
             {isKn
-              ? 'ಪ್ರಮುಖ ಭದ್ರತಾ ತನಿಖಾ ಸಂಸ್ಥೆಗಳಾದ CERT-In, FBI IC3, FTC, RBI ಮತ್ತು CISA ನೀಡಿದ ಅಧಿಕೃತ ನೈಜ ಎಚ್ಚರಿಕೆಗಳು ಮತ್ತು ಸೈಬರ್ ಅಪಾಯಗಳು.'
-              : 'Real-time cybersecurity threats and advisories grounded in live intelligence from CERT-In, FBI IC3, FTC, RBI, and global law enforcement.'}
+              ? 'ಸಂಬಂಧಿತ ಅಧಿಕೃತ ಸಂಸ್ಥೆಗಳ ಉಲ್ಲೇಖಗಳೊಂದಿಗೆ ಸಂರಕ್ಷಿಸಿದ ಭದ್ರತಾ ಸೂಚನೆಗಳು. ಇದು ನೇರ ಲೈವ್ ಎಚ್ಚರಿಕೆ ಫೀಡ್ ಅಲ್ಲ.'
+              : 'Curated safety notices with links to relevant official sources. This is not a live alert feed; confirm current details with the linked organization.'}
           </p>
-        </div>
-
-        {/* Refresh & Grounding Status Button */}
-        <div className="flex items-center gap-2 shrink-0">
-          <button
-            onClick={fetchAlerts}
-            disabled={isLoading}
-            className="px-4 py-2 bg-white dark:bg-slate-800 hover:bg-[#F2EEFC]/50 dark:hover:bg-slate-700 text-[#5E17EB] dark:text-[#8D65EC] border border-[#8D65EC]/30 rounded-xl text-xs font-bold flex items-center gap-2 shadow-xs transition-all active:scale-95 cursor-pointer disabled:opacity-60"
-            title="Refresh alerts using Google Search Grounding"
-          >
-            <RefreshCw className={`w-3.5 h-3.5 text-[#5E17EB] dark:text-[#8D65EC] ${isLoading ? 'animate-spin' : ''}`} />
-            <span>{isLoading ? (isKn ? 'ಹುಡುಕಲಾಗುತ್ತಿದೆ...' : 'Searching Web...') : (isKn ? 'ಲೈವ್ ಅಪ್‌ಡೇಟ್' : 'Refresh Live Alerts')}</span>
-          </button>
         </div>
       </div>
 
